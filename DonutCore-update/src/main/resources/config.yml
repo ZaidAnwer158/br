@@ -1,0 +1,259 @@
+# ============================================================
+#  DonutCore - DonutSMP-style core plugin
+#  All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#  After editing, run /donutcore reload
+# ============================================================
+
+economy:
+  starting-balance: 0
+  starting-shards: 0
+  min-pay: 1
+  baltop-refresh-minutes: 5
+
+storage:
+  autosave-minutes: 5
+
+sell:
+  menu-title: "<dark_gray>Sell Items <gray>(close to sell)"
+  # Permission donutcore.sell.multiplier.<name> gives that multiplier (highest wins)
+  multipliers:
+    vip: 1.1
+    mvp: 1.25
+    elite: 1.5
+
+# Shows the sell price in the tooltip of items in player inventories
+worth-lore:
+  enabled: true
+  lines:
+    - ""
+    - "<gray>Worth: <green><unit> <dark_gray>each"
+    - "<gray>Stack (<amount>): <green><total>"
+
+shop:
+  shard-shop-category: shards
+  item-lore:
+    - ""
+    - "<gray>Price: <green><price>"
+    - "<gray>Left-click to buy <white><amount>x"
+    - "<gray>Shift-click to buy <white><stack_amount>x</white> for <green><stack_price>"
+
+auction:
+  menu-title: "<dark_gray>Auction House"
+  confirm-title: "<dark_gray>Confirm purchase"
+  mine-title: "<dark_gray>Your listings"
+  claims-title: "<dark_gray>Expired items"
+  default-max-listings: 5        # more with donutcore.ah.limit.<number>
+  listing-hours: 48
+  min-price: 1
+  max-price: 1000000000000
+  tax-percent: 0                 # % taken from the seller's earnings
+  blacklist:
+    - BEDROCK
+    - BARRIER
+  listing-lore:
+    - ""
+    - "<gray>Price: <green><price>"
+    - "<gray>Seller: <white><seller>"
+    - "<gray>Expires in: <white><time>"
+    - ""
+    - "<yellow>Click to buy"
+  own-listing-lore:
+    - ""
+    - "<gray>Price: <green><price>"
+    - "<gray>Expires in: <white><time>"
+    - ""
+    - "<red>Click to cancel"
+
+homes:
+  default-limit: 3               # more with donutcore.homes.<number>
+  menu-title: "<dark_gray>Your homes"
+  blocked-worlds: []
+
+teleport:
+  warmup-seconds: 5
+
+tpa:
+  timeout-seconds: 60
+
+rtp:
+  cooldown-seconds: 30
+  max-attempts: 12
+  menu-title: "<dark_gray>Random Teleport"
+  # Keys are world folder names
+  worlds:
+    world:
+      display: "<green><b>Overworld"
+      icon: GRASS_BLOCK
+      slot: 11
+      radius: 5000
+      min-radius: 300
+      lore: ["<gray>Teleport somewhere random", "<gray>in the overworld"]
+    world_nether:
+      display: "<red><b>Nether"
+      icon: NETHERRACK
+      slot: 13
+      radius: 2000
+      min-radius: 100
+      lore: ["<gray>Teleport somewhere random", "<gray>in the nether"]
+    world_the_end:
+      display: "<light_purple><b>The End"
+      icon: END_STONE
+      slot: 15
+      radius: 3000
+      min-radius: 1000
+      lore: ["<gray>Teleport to the outer islands"]
+
+spawn:
+  teleport-on-first-join: true
+  teleport-on-join: false
+  respawn-at-spawn: true
+
+afk:
+  enabled: true
+  interval-seconds: 60
+  shards-per-interval: 1
+  radius: 50                     # around the /setafk point; 0 = the whole world
+  # Permission donutcore.shards.multiplier.<name>
+  multipliers:
+    vip: 2
+    mvp: 3
+
+combat:
+  enabled: true
+  tag-seconds: 15
+  kill-on-logout: true
+  blocked-commands: [spawn, home, homes, tpa, tpahere, tpaccept, tpyes, rtp, wild, afk, ah, auctionhouse, auction, sell, shop]
+
+scoreboard:
+  enabled: true
+  update-ticks: 20
+  title: "<gradient:#ff9a3c:#ff5ea8><b>DonutSMP</b></gradient>"
+  lines:
+    - " "
+    - "<green>$ <gray>Money: <green><money>"
+    - "<light_purple>★ <gray>Shards: <light_purple><shards>"
+    - "<red>⚔ <gray>Kills: <white><kills>"
+    - "<dark_red>☠ <gray>Deaths: <white><deaths>"
+    - "<yellow>⌚ <gray>Playtime: <white><playtime>"
+    - "  "
+    - "<gray>play.yourserver.net"
+
+tablist:
+  enabled: true
+  header:
+    - ""
+    - "<gradient:#ff9a3c:#ff5ea8><b>DonutSMP</b></gradient>"
+    - "<gray>Online: <white><online>"
+    - ""
+  footer:
+    - ""
+    - "<gray>Ping: <white><ping>ms"
+    - "<gray>play.yourserver.net"
+    - ""
+
+stats-format:
+  - "<gray><st>                              </st>"
+  - "<gold><b><player>'s stats"
+  - "<gray>Money: <green><money>"
+  - "<gray>Shards: <light_purple><shards>"
+  - "<gray>Kills: <white><kills>  <gray>Deaths: <white><deaths>  <gray>K/D: <white><kdr>"
+  - "<gray>Playtime: <white><playtime>"
+  - "<gray><st>                              </st>"
+
+messages:
+  prefix: "<gradient:#ff9a3c:#ff5ea8><b>DONUT</b></gradient> <dark_gray>» "
+  players-only: "<red>Only players can do that."
+  no-permission: "<red>You don't have permission."
+  player-not-found: "<red>Player <white><player></white> has never joined."
+  player-offline: "<red>That player isn't online."
+  invalid-amount: "<red><white><input></white> isn't a valid amount."
+  not-enough-money: "<red>You don't have enough money."
+  not-enough-shards: "<red>You don't have enough shards."
+  reloaded: "<green>DonutCore reloaded."
+  usage-admin: "<red>Usage: /donutcore reload | /donutcore setworth <price>"
+  worth-set: "<green>Set <white><item></white> worth to <green><price></green>."
+
+  balance-self: "<gray>Your balance: <green><amount>"
+  balance-other: "<gray><white><player></white>'s balance: <green><amount>"
+  usage-pay: "<red>Usage: /pay <player> <amount>"
+  usage-shards-pay: "<red>Usage: /shards pay <player> <amount>"
+  usage-eco: "<red>Usage: /eco <give|take|set> <player> <amount>"
+  usage-shards-admin: "<red>Usage: /shards <give|take|set> <player> <amount>"
+  pay-self: "<red>You can't pay yourself."
+  pay-minimum: "<red>The minimum payment is <white><amount></white>."
+  pay-sent: "<gray>You sent <green><amount></green> to <white><player></white>."
+  pay-received: "<gray>You received <green><amount></green> from <white><player></white>."
+  eco-updated: "<gray><white><player></white>'s balance is now <green><amount></green>."
+  shards-self: "<gray>You have <light_purple><amount> shards</light_purple>."
+  shards-other: "<gray><white><player></white> has <light_purple><amount> shards</light_purple>."
+  top-empty: "<gray>No one is on the leaderboard yet."
+  top-header: "<gold><b>Top balances</b> <gray>(page <page>/<pages>)"
+  top-header-shards: "<light_purple><b>Top shards</b> <gray>(page <page>/<pages>)"
+  top-line: "<gray>#<rank> <white><player> <dark_gray>- <green><amount>"
+
+  sell-nothing: "<red>None of those items can be sold."
+  sell-success: "<gray>Sold <white><count></white> items for <green><amount></green> <dark_gray>(x<multiplier>)"
+  worth-no-item: "<red>Hold an item to check its worth."
+  worth-none: "<red><white><item></white> can't be sold."
+  worth-item: "<white><item></white> <gray>sells for <green><unit></green> each <dark_gray>(<count>x = <green><total></green>)"
+
+  shop-bought: "<gray>Bought <white><count>x <item></white> for <green><price></green>."
+  shop-category-missing: "<red>Shop category <white><category></white> doesn't exist."
+
+  usage-ah-sell: "<red>Usage: /ah sell <price>  (hold the item)"
+  ah-no-item: "<red>Hold the item you want to sell."
+  ah-blacklisted: "<red>That item can't be sold on the auction house."
+  ah-price-range: "<red>Price must be between <white><min></white> and <white><max></white>."
+  ah-limit: "<red>You can only have <white><limit></white> active listings."
+  ah-listed: "<gray>Listed <white><amount>x <item></white> for <green><price></green>."
+  ah-gone: "<red>That listing is no longer available."
+  ah-own: "<red>You can't buy your own listing."
+  ah-bought: "<gray>Bought <white><amount>x <item></white> from <white><player></white> for <green><price></green>."
+  ah-sold: "<white><player></white> <gray>bought your <white><amount>x <item></white> for <green><price></green>."
+  ah-cancelled: "<gray>Listing cancelled, the item was returned."
+  ah-expired: "<yellow>One of your auction listings expired. Collect it with <white>/ah expired</white>."
+  ah-claimed: "<gray>Item collected."
+
+  usage-delhome: "<red>Usage: /delhome <name>"
+  home-invalid-name: "<red>Home names can only use letters, numbers, - and _ (max 16)."
+  home-blocked-world: "<red>You can't set homes in this world."
+  home-limit: "<red>You can only have <white><limit></white> homes."
+  home-set: "<gray>Home <white><home></white> set."
+  home-deleted: "<gray>Home <white><home></white> deleted."
+  home-not-found: "<red>You don't have a home called <white><home></white>."
+  home-world-missing: "<red>That home's world isn't loaded."
+
+  teleport-warmup: "<gray>Teleporting to <white><destination></white> in <yellow><seconds>s</yellow>. Don't move!"
+  teleport-countdown: "<yellow>Teleporting in <white><seconds></white>..."
+  teleport-cancelled: "<red>Teleport cancelled."
+  teleport-success: "<gray>Teleported to <white><destination></white>."
+  teleport-failed: "<red>Teleport failed."
+
+  usage-tpa: "<red>Usage: /<command> <player>"
+  tpa-self: "<red>You can't teleport to yourself."
+  tpa-already: "<red>You already sent <white><player></white> a request."
+  tpa-sent: "<gray>Request sent to <white><player></white>."
+  tpa-received: "<white><player></white> <gray>wants to teleport to you. <click:run_command:'/tpaccept <player>'><green><b>[ACCEPT]</b></green></click> <click:run_command:'/tpdeny <player>'><red><b>[DENY]</b></red></click>"
+  tpahere-received: "<white><player></white> <gray>wants you to teleport to them. <click:run_command:'/tpaccept <player>'><green><b>[ACCEPT]</b></green></click> <click:run_command:'/tpdeny <player>'><red><b>[DENY]</b></red></click>"
+  tpa-none: "<red>You have no pending teleport requests."
+  tpa-accepted: "<white><player></white> <gray>accepted your request."
+  tpa-accepted-target: "<gray>Accepted <white><player></white>'s request."
+  tpa-denied: "<white><player></white> <red>denied your request."
+  tpa-denied-target: "<gray>Request denied."
+
+  rtp-world-missing: "<red>Random teleport isn't set up for <white><world></white>."
+  rtp-cooldown: "<red>You can random teleport again in <white><time></white>."
+  rtp-searching: "<gray>Finding a safe location..."
+  rtp-failed: "<red>Couldn't find a safe location, try again."
+
+  spawn-not-set: "<red>Spawn hasn't been set yet."
+  afk-not-set: "<red>The AFK area hasn't been set yet."
+  location-set: "<green>Set <white><name></white> to your location."
+  afk-reward: "<light_purple>+<amount> shards <gray>(AFK reward)"
+
+  combat-tagged: "<red>You are in combat! Don't log out."
+  combat-expired: "<green>You are no longer in combat."
+  combat-actionbar: "<red>In combat: <white><seconds>s"
+  combat-blocked-command: "<red>You can't use that command in combat."
+  combat-no-teleport: "<red>You can't teleport while in combat."
+  combat-logged-broadcast: "<red><player> logged out during combat and died."
